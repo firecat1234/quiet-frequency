@@ -1,0 +1,6 @@
+*.zip
+StreamingHistory*.json
+Streaming_History*.json
+*Spotify*Account*Data*/
+*Spotify*Streaming*History*/
+.DS_Store

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore patterns in a Spotify listening history export.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#100e16">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+  <title>Quiet Frequency</title>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" id="home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Quiet Frequency</a>
+      <nav aria-label="Workspace">
+        <button class="nav active" data-view="explore">Explore</button>
+        <button class="nav" data-view="source">Data sources</button>
+        <button class="nav" data-view="candidate">Playlist draft <span id="draft-count" class="pill" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrapper">
+    <section id="landing">
+      <div class="intro">
+        <h1 tabindex="-1">Your listening,<br><em>in focus.</em></h1>
+        <p>Find the words, artists and hours you keep coming back to in your Spotify listening history.</p>
+      </div>
+      <div class="landing-grid">
+        <section class="import-card panel" id="landing-source"></section>
+        <aside class="feature-card panel">
+          <div class="art" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+          <div class="feature-copy">
+            <span class="micro">FICTIONAL DATA</span>
+            <h2>Take a look around</h2>
+            <p>Try the word clusters, browse the late-night plays, or build a draft from the sample library.</p>
+            <button class="button secondary" data-action="demo">Explore sample data</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="page-head">
+        <div><div id="dataset-label" class="micro"></div><h1 id="page-heading" tabindex="-1">Explore listening</h1><p id="dataset-range"></p></div>
+        <button class="button secondary" data-view="source">Manage data</button>
+      </div>
+      <div id="stats" class="stats"></div>
+      <section class="filters panel" aria-label="Filter listening">
+        <label class="query">Search listening<input id="query" type="search" placeholder="Track, artist or album"></label>
+        <label>From<input id="from" type="date"></label>
+        <label>Through<input id="to" type="date"></label>
+        <label>Duration<select id="duration"><option value="0">All play durations</option><option value="30000">At least 30 sec</option><option value="60000">At least 1 min</option></select></label>
+        <button class="button subtle" id="clear-filters" data-action="clear">Clear filters</button>
+        <div id="filter-chips" class="chips" hidden></div>
+        <p id="date-error" class="error" hidden>Choose a start date on or before the end date.</p>
+      </section>
+      <div class="section-tabs" aria-label="Explorer sections">
+        <button data-tab="words" class="active">Word clusters</button>
+        <button data-tab="artists">Artists</button>
+        <button data-tab="tracks">Tracks</button>
+        <button data-tab="time">Time patterns</button>
+      </div>
+      <div id="results" aria-label="Listening results"></div>
+    </section>
+
+    <section class="secondary-page" id="source-page" hidden>
+      <div class="page-head"><div><h1 tabindex="-1">Data sources</h1><p>Manage the history used in this explorer.</p></div><button class="button secondary" data-view="explore">Back to explore</button></div>
+      <div class="source-grid">
+        <section class="import-card panel" id="manage-source"></section>
+        <section class="panel data-card" id="source-detail"></section>
+      </div>
+    </section>
+
+    <section id="candidate-page" class="secondary-page" hidden>
+      <div class="page-head"><div><h1 tabindex="-1">Playlist draft</h1><p>Review the tracks from a word cluster before taking them to Spotify.</p></div><button class="button secondary" data-view="explore">Back to explore</button></div>
+      <div id="candidate-content"></div>
+    </section>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+    <footer><span>Quiet Frequency</span><span>Listening history stays in this browser.</span></footer>
+  </main>
+  <template id="import-template">
+    <div class="import-icon" aria-hidden="true">↓</div>
+    <h2>Import your history</h2>
+    <p>Download <strong>Extended Streaming History</strong> from <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener noreferrer">Spotify account privacy</a>. The regular Account Data export also works.</p>
+    <label class="dropzone">
+      <strong>Choose files</strong>
+      <span>Drop a Spotify ZIP or select all music history JSON files.</span>
+      <input class="file-input" type="file" multiple accept=".zip,.json,application/zip,application/json" aria-label="Choose a Spotify listening history ZIP or JSON files">
+    </label>
+    <p class="import-error error" role="alert" hidden></p>
+  </template>
+</body>
+</html>
